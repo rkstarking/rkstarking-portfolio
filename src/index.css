@@ -1,1 +1,11 @@
 @import "tailwindcss";
+@theme {
+  --color-espresso: #231b16; /* Primary dark text & main CTA buttons */
+  --color-mocha: #4b342a; /* Secondary headings & hover states */
+  --color-bronze: #8c6a4a; /* Accents, badges, icons & active links */
+  --color-sand: #d8c3a5; /* Soft borders, secondary surfaces & ambient blobs */
+  --color-cream: #f2efe9; /* Main off-white canvas background */
+}
+body {
+  background-color: var(--color-sand);
+}
