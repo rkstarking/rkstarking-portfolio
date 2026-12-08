@@ -5,7 +5,8 @@ export const PORTFOLIO_FALLBACK = {
     tagline:
       "I like to build fast, production-ready web apps & AI-integrated sites using React, Django, FastAPI, and PostgreSQL.",
     avatar_url: "", // Leave empty to use local fallback asset, or paste Supabase Storage URL later
-    resume_url: "/resume.pdf",
+    resume_url:
+      "https://txnxipqaqzmqpidtagym.supabase.co/storage/v1/object/public/portfolio-assets/Roushan%20Kumar%20-%20Full-Stack%20Developer%20Resume.pdf",
     // ...socials
 
     about_image_url: "", // Leave empty to use local AboutImg, or paste Supabase Storage URL later
