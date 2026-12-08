@@ -55,7 +55,7 @@ export const PORTFOLIO_FALLBACK = {
     socials: {
       github: "https://github.com/rkstarking",
       linkedin: "https://www.linkedin.com/in/rkstarking/", // Update or leave "" to auto-hide
-      instagram: "https://instagram.com/raushanr1k",
+      instagram: "https://instagram.com/rk_starking1",
       email: "raushanr1k@gmail.com",
       whatsapp:
         "https://api.whatsapp.com/send/?phone=9709052216&text&type=phone_number&app_absent=0", // Add "https://wa.me/91..." when ready, or leave "" to auto-hide
