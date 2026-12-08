@@ -54,10 +54,11 @@ export const PORTFOLIO_FALLBACK = {
     // Inside PORTFOLIO_FALLBACK.profile in src/data/portfolioConfig.js
     socials: {
       github: "https://github.com/rkstarking",
-      linkedin: "https://linkedin.com/in/your-actual-handle", // Update or leave "" to auto-hide
+      linkedin: "https://www.linkedin.com/in/rkstarking/", // Update or leave "" to auto-hide
       instagram: "https://instagram.com/raushanr1k",
       email: "raushanr1k@gmail.com",
-      whatsapp: "", // Add "https://wa.me/91..." when ready, or leave "" to auto-hide
+      whatsapp:
+        "https://api.whatsapp.com/send/?phone=9709052216&text&type=phone_number&app_absent=0", // Add "https://wa.me/91..." when ready, or leave "" to auto-hide
       facebook: "", // Add URL if desired, or leave "" to auto-hide
     },
   },
