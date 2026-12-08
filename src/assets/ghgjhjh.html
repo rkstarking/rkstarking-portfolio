@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenBuzz.in — 2026 Campus Aura & Roast Check</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --card: #141418;
+      --border: #27272a;
+      --accent: #a855f7;
+      --accent-2: #ec4899;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 50px;
+      background-image: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.18), transparent 60%);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #d8b4fe;
+      font-weight: 600;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #09090b;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #18181b;
+      color: #e4e4e7;
+      font-size: 0.8rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: white;
+      font-weight: 600;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Result Story Card Preview */
+    #resultSection {
+      display: none;
+      margin-top: 24px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .story-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 15;
+      border-radius: 22px;
+      padding: 26px 22px;
+      background: linear-gradient(160deg, #1e1b4b 0%, #3b0764 48%, #09090b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(168, 85, 247, 0.25);
+    }
+
+    .story-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #e9d5ff;
+      font-weight: 600;
+    }
+
+    .aura-box {
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .aura-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #f472b6;
+      font-weight: 700;
+    }
+
+    .aura-score {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 4px 0;
+      background: linear-gradient(90deg, #fff, #f0abfc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .user-tag {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .college-tag {
+      font-size: 0.8rem;
+      color: #d4d4d8;
+      margin-top: 2px;
+    }
+
+    .roast-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #f4f4f5;
+    }
+
+    .prediction-box {
+      background: rgba(236, 72, 153, 0.15);
+      border: 1px solid rgba(236, 72, 153, 0.35);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      color: #fbcfe8;
+    }
+
+    .story-footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #a1a1aa;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+    }
+
+    .story-footer strong {
+      color: #fff;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #18181b;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-download {
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">genbuzz.in</div>
+    <div class="badge">🔥 2026 Campus Aura & Roast Check</div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: Input Form -->
+    <div id="inputSection">
+      <div class="field">
+        <label for="userName">Your Name / Insta Handle</label>
+        <input type="text" id="userName" placeholder="e.g. Roushan / @raushanr1k" />
+      </div>
+
+      <div class="field">
+        <label for="collegeName">College or City</label>
+        <input type="text" id="collegeName" placeholder="e.g. AKU Patna / Hyderabad" />
+      </div>
+
+      <div class="field">
+        <label>Pick Your 2026 Red Flags (Select 2–4)</label>
+        <div class="chips" id="traitChips">
+          <div class="chip" data-score="-180" data-roast="survives purely on 74.8% attendance calculations and proxy prayers">📉 75% Attendance Survivor</div>
+          <div class="chip" data-score="220" data-roast="opens VS Code at 2 AM pretending to build a startup while drinking chai">💻 2 AM Startup Coder</div>
+          <div class="chip" data-score="-240" data-roast="watches 10-hour one-shot lectures 6 hours before the semester exam">📚 One-Night Exam Warrior</div>
+          <div class="chip" data-score="150" data-roast="has 47 unfinished side projects and 12 unused domain names">🌐 Domain Hoarder</div>
+          <div class="chip" data-score="-120" data-roast="says 'kal se pakka gym aur diet' every single Sunday night">💪 Monday Gym Starter</div>
+          <div class="chip" data-score="190" data-roast="can solve any life crisis with a ₹10 cutting chai and a train window seat">☕ Canteen Philosopher</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="generateCard()">⚡ Reveal My 2026 Aura</button>
+    </div>
+
+    <!-- Step 2: Viral Story Card Result -->
+    <div id="resultSection">
+      <div class="story-card" id="previewCard">
+        <div class="story-top">
+          <span>GENBUZZ.IN</span>
+          <span>2026 WRAPPED</span>
+        </div>
+
+        <div class="aura-box">
+          <div class="aura-label" id="resRank">CERTIFIED MENACE</div>
+          <div class="aura-score" id="resScore">+420</div>
+          <div class="user-tag" id="resName">@username</div>
+          <div class="college-tag" id="resCollege">Campus Legend</div>
+        </div>
+
+        <div class="roast-box" id="resRoast">
+          Your roast loads here...
+        </div>
+
+        <div class="prediction-box" id="resPrediction">
+          <strong>🔮 2027 Prediction:</strong> Loading...
+        </div>
+
+        <div class="story-footer">
+          Check your score at <strong>genbuzz.in</strong> • Built by <strong>@raushanr1k</strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-secondary" onclick="resetForm()">🔄 Try Again</button>
+        <button class="btn-download" onclick="downloadStoryPNG()">📥 Download Story</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Built in Public by <strong>@raushanr1k</strong> • genbuzz.in
+  </footer>
+
+  <!-- Hidden High-Res Canvas for 1080x1920 Instagram Story Export -->
+  <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
+
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
+      });
+    });
+
+    const predictions = [
+      "You will finally deploy that project you've been bragging about since August—and get your first paying user.",
+      "Your attendance will hang at 75.01%, giving your class coordinator a minor heart attack.",
+      "An unexpected DM in March 2027 will turn into your biggest tech opportunity of the year.",
+      "You will clear your exams with zero sleep, 3 cups of coffee, and pure luck."
+    ];
+
+    let currentData = {};
+
+    function generateCard() {
+      const nameInput = document.getElementById('userName').value.trim();
+      const collegeInput = document.getElementById('collegeName').value.trim();
+      const selected = Array.from(document.querySelectorAll('.chip.active'));
+
+      if (!nameInput) {
+        alert("Enter your name or Instagram handle first!");
+        return;
+      }
+      if (selected.length === 0) {
+        alert("Pick at least 1 trait so we can roast you properly!");
+        return;
+      }
+
+      // Calculate Aura Score
+      let baseScore = 500;
+      let roasts = [];
+      selected.forEach(item => {
+        baseScore += parseInt(item.dataset.score, 10);
+        roasts.push(item.dataset.roast);
+      });
+
+      // Add small random jitter for uniqueness
+      baseScore += Math.floor(Math.random() * 99) - 45;
+
+      let rank = "MAIN CHARACTER ENERGY";
+      if (baseScore < 200) rank = "DANGER ZONE • NEGATIVE AURA";
+      else if (baseScore < 500) rank = "CHAOTIC SURVIVOR";
+      else if (baseScore >= 800) rank = "UNSTOPPABLE TECH WEAPON";
+
+      const formattedScore = baseScore >= 0 ? `+${baseScore}` : `${baseScore}`;
+      const finalRoast = `${nameInput} ${roasts.slice(0, 2).join(" AND ")}. Basically a walking miracle.`;
+      const prediction = predictions[Math.floor(Math.random() * predictions.length)];
+
+      currentData = {
+        name: nameInput,
+        college: collegeInput || "India",
+        score: formattedScore,
+        rank: rank,
+        roast: finalRoast,
+        prediction: prediction
+      };
+
+      // Populate Preview Card
+      document.getElementById('resRank').textContent = currentData.rank;
+      document.getElementById('resScore').textContent = currentData.score;
+      document.getElementById('resName').textContent = currentData.name;
+      document.getElementById('resCollege').textContent = `📍 ${currentData.college}`;
+      document.getElementById('resRoast').textContent = `💀 "${currentData.roast}"`;
+      document.getElementById('resPrediction').innerHTML = `<strong>🔮 2027 Plot Twist:</strong> ${currentData.prediction}`;
+
+      document.getElementById('inputSection').style.display = 'none';
+      document.getElementById('resultSection').style.display = 'block';
+    }
+
+    function resetForm() {
+      document.getElementById('resultSection').style.display = 'none';
+      document.getElementById('inputSection').style.display = 'block';
+    }
+
+    // Helper to wrap text on HTML5 Canvas
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line, x, y);
+          line = words[n] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, y);
+      return y;
+    }
+
+    // Generates a real 1080x1920 PNG for Instagram Stories
+    function downloadStoryPNG() {
+      const canvas = document.getElementById('storyCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Background Gradient
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, '#1e1b4b');
+      grad.addColorStop(0.5, '#3b0764');
+      grad.addColorStop(1, '#09090b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Top Watermark
+      ctx.fillStyle = '#e9d5ff';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('GENBUZZ.IN', 80, 130);
+      ctx.textAlign = 'right';
+      ctx.fillText('2026 WRAPPED', 1000, 130);
+
+      // Rank & Score
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f472b6';
+      ctx.font = 'bold 36px sans-serif';
+      ctx.fillText(currentData.rank, 540, 420);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 190px sans-serif';
+      ctx.fillText(currentData.score, 540, 610);
+
+      ctx.font = 'bold 54px sans-serif';
+      ctx.fillText(currentData.name, 540, 710);
+
+      ctx.fillStyle = '#d4d4d8';
+      ctx.font = '38px sans-serif';
+      ctx.fillText(`📍 ${currentData.college}`, 540, 775);
+
+      // Roast Card Box
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.fillRect(80, 880, 920, 360);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '42px sans-serif';
+      wrapText(ctx, `💀 "${currentData.roast}"`, 540, 970, 820, 60);
+
+      // Prediction Box
+      ctx.fillStyle = 'rgba(236, 72, 153, 0.2)';
+      ctx.fillRect(80, 1300, 920, 280);
+      ctx.fillStyle = '#fbcfe8';
+      ctx.font = 'bold 38px sans-serif';
+      wrapText(ctx, `🔮 2027 Prediction: ${currentData.prediction}`, 540, 1380, 820, 54);
+
+      // Viral Footer Loop
+      ctx.fillStyle = '#a1a1aa';
+      ctx.font = '34px sans-serif';
+      ctx.fillText('Get yours at GENBUZZ.IN • Built by @raushanr1k', 540, 1810);
+
+      // Trigger PNG Download
+      const link = document.createElement('a');
+      link.download = `genbuzz-2026-${currentData.name.replace(/[^a-z0-9]/gi, '_')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>

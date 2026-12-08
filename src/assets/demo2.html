@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenBuzz 2027 — Anonymous New Year Capsule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #07070c;
+      --card: #12121b;
+      --border: #252536;
+      --gold: #f59e0b;
+      --pink: #ec4899;
+      --purple: #8b5cf6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 60px;
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(245, 158, 11, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(236, 72, 153, 0.15), transparent 50%);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fbbf24, #f472b6, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      color: #09090b;
+      font-weight: 700;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp 0.25s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #09090f;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--gold); }
+
+    textarea { resize: none; height: 105px; }
+
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .vibe-chip {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #0d0d14;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .vibe-chip.selected {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.15);
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--gold), var(--pink));
+      color: #09090b;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: transform 0.1s;
+    }
+
+    .btn-main:active { transform: scale(0.98); }
+
+    .btn-outline {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #181824;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Live Fireworks Counter Banner */
+    .hype-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .hype-text { font-size: 0.82rem; color: #fde68a; font-weight: 600; }
+
+    .hype-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold);
+      color: #09090b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Share Link Box */
+    .link-box {
+      background: #09090f;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 14px 0;
+      font-family: monospace;
+      font-size: 0.92rem;
+      color: #fbbf24;
+      word-break: break-all;
+    }
+
+    /* Inbox Messages */
+    .wish-card {
+      background: #0b0b12;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+    }
+
+    .wish-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2);
+      color: #ddd6fe;
+      font-weight: 600;
+    }
+
+    .wish-time { color: var(--muted); }
+
+    .wish-body {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+    }
+
+    .locked-msg {
+      background: rgba(236, 72, 153, 0.12);
+      border: 1px dashed rgba(236, 72, 153, 0.4);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #fbcfe8;
+      text-align: center;
+    }
+
+    .wish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid #1e1e2d;
+      padding-top: 8px;
+    }
+
+    .reply-story-btn {
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Viral Loop Banner after Sending */
+    .viral-hook {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      text-align: center;
+      display: none;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">genbuzz.in/2027 🎆</div>
+  </header>
+
+  <!-- Switcher for Demo Testing -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchView('sendView', this)">💌 Send Wish</button>
+    <button class="tab-btn" onclick="switchView('createView', this)">🔗 Create Link</button>
+    <button class="tab-btn" onclick="switchView('inboxView', this)">📥 My Inbox (<span id="inboxCount">0</span>)</button>
+  </div>
+
+  <main class="container">
+
+    <!-- VIEW 1: VISITOR SENDS ANONYMOUS 2027 WISH -->
+    <section id="sendView" class="view active">
+      <div class="hype-bar">
+        <span class="hype-text">🔥 <span id="fireworkCount">48</span> friends wished <span class="targetName">Roushan</span></span>
+        <button class="hype-btn" onclick="triggerFireworks()">🎉 Send Vibe</button>
+      </div>
+
+      <h2>Send a 2027 Secret Wish to <span class="targetName" style="color:#fbbf24;">Roushan</span></h2>
+      <p class="sub">100% anonymous. They won't know who sent it—only your vibe tag and message.</p>
+
+      <div class="field">
+        <label>Pick Your Message Vibe</label>
+        <div class="vibe-grid" id="vibeGrid">
+          <div class="vibe-chip selected" data-vibe="❤️ Secret Admirer">❤️ Secret Admirer</div>
+          <div class="vibe-chip" data-vibe="💀 2027 Roast">💀 2027 Roast</div>
+          <div class="vibe-chip" data-vibe="🔮 2027 Prediction">🔮 2027 Prediction</div>
+          <div class="vibe-chip" data-vibe="🤝 Real Friend">🤝 Real Friend</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="wishText">Your Message for 2027</label>
+        <textarea id="wishText" placeholder="Happy New Year 2027! Honestly, one thing I never told you in 2026 is..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="deliveryMode">When should this unlock?</label>
+        <select id="deliveryMode">
+          <option value="now">⚡ Deliver Immediately (Instant Notification)</option>
+          <option value="capsule">🔒 Lock in Time Capsule until Jan 1, 2027 (12:00 AM)</option>
+        </select>
+      </div>
+
+      <button class="btn-main" onclick="sendAnonymousWish()">🚀 Send Anonymous 2027 Wish</button>
+
+      <!-- VIRAL LOOP CONVERSION BOX -->
+      <div class="viral-hook" id="viralHook">
+        <p style="font-weight:700; font-size:0.95rem; margin-bottom:6px;">✅ Wish Sent! Want to see what friends say about YOU?</p>
+        <p style="font-size:0.8rem; color:#cbd5e1; margin-bottom:10px;">Create your own 2027 Secret Capsule link in 10 seconds and put it on your Insta Story!</p>
+        <button class="btn-main" style="padding:10px; font-size:0.88rem;" onclick="switchView('createView', document.querySelectorAll('.tab-btn')[1])">✨ Create My 2027 Link Now</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CREATE YOUR OWN LINK + WHATSAPP/TELEGRAM ALERT SETUP -->
+    <section id="createView" class="view">
+      <h2>Create Your 2027 Link 🔗</h2>
+      <p class="sub">Share on Instagram Story or WhatsApp Status and get instant notifications when friends write to you.</p>
+
+      <div class="field">
+        <label for="creatorName">Your Name</label>
+        <input type="text" id="creatorName" placeholder="e.g. Roushan" value="Roushan" />
+      </div>
+
+      <div class="field">
+        <label for="creatorPin">4-Digit Secret Inbox PIN</label>
+        <input type="password" id="creatorPin" maxlength="4" placeholder="Default: 2027" value="2027" />
+      </div>
+
+      <div class="field">
+        <label for="notifyChannel">Instant Alert Destination (Optional for Live Webhook)</label>
+        <select id="notifyChannel">
+          <option value="telegram">📲 Telegram Bot (Free Instant Alert)</option>
+          <option value="whatsapp">💬 WhatsApp via CallMeBot / Webhook</option>
+          <option value="insta">📸 Instagram Story Reply Mode</option>
+        </select>
+      </div>
+
+      <button class="btn-main" onclick="generateMyLink()">⚡ Generate My 2027 Link</button>
+
+      <div id="generatedLinkArea" style="display:none;">
+        <div class="link-box" id="personalUrl">https://genbuzz.in/2027/roushan</div>
+        <button class="btn-outline" onclick="copyShareLink()">📋 Copy Link for Instagram Story / WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PRIVATE INBOX + 1-CLICK INSTA STORY CARD EXPORT -->
+    <section id="inboxView" class="view">
+      <div id="pinGate">
+        <h2>Unlock Your 2027 Inbox 🔐</h2>
+        <p class="sub">Enter your 4-digit PIN to read anonymous New Year wishes (Demo PIN: <strong>2027</strong>).</p>
+        <div class="field">
+          <input type="password" id="unlockPinInput" maxlength="4" placeholder="Enter 2027" />
+        </div>
+        <button class="btn-main" onclick="unlockInbox()">🔓 Open Inbox</button>
+      </div>
+
+      <div id="inboxContent" style="display:none;">
+        <h2>Your 2027 Wishes 🎆</h2>
+        <p class="sub">Tap <strong>"Reply on Story"</strong> to download a sleek dark-mode card for your Instagram Story.</p>
+        <div id="wishesList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Built in Public by <strong>@raushanr1k</strong> • genbuzz.in</footer>
+
+  <canvas id="replyCanvas" width="1080" height="1920" style="display:none;"></canvas>
+
+  <script>
+    // ==========================================
+    // OPTIONAL: PLUG IN YOUR REAL TELEGRAM / WHATSAPP WEBHOOK HERE
+    // ==========================================
+    const TELEGRAM_BOT_TOKEN = ""; // Paste token from @BotFather
+    const TELEGRAM_CHAT_ID = "";   // Paste your numeric Telegram Chat ID
+    const WHATSAPP_WEBHOOK_URL = ""; // Or CallMeBot / Make.com webhook URL
+
+    let state = {
+      creatorName: "Roushan",
+      pin: "2027",
+      fireworks: 48,
+      wishes: [
+        {
+          id: 1,
+          vibe: "🔮 2027 Prediction",
+          text: "Bro 2027 is going to be your breakout year. Keep shipping those projects and don't stop!",
+          mode: "now",
+          hint: "Sent from Patna • Night Owl 🦉",
+          time: "Just now"
+        },
+        {
+          id: 2,
+          vibe: "❤️ Secret Admirer",
+          text: "Locked until New Year's Midnight! Can't wait for you to read this on Jan 1.",
+          mode: "capsule",
+          hint: "Sent from Hyderabad • Fast Typer ⚡",
+          time: "Unlocks Jan 1, 2027"
+        }
+      ]
+    };
+
+    // Load saved demo data from localStorage if available
+    const saved = localStorage.getItem("genbuzz_2027_demo");
+    if (saved) state = JSON.parse(saved);
+
+    function saveState() {
+      localStorage.setItem("genbuzz_2027_demo", JSON.stringify(state));
+      updateUI();
+    }
+
+    function updateUI() {
+      document.querySelectorAll(".targetName").forEach(el => el.textContent = state.creatorName);
+      document.getElementById("fireworkCount").textContent = state.fireworks;
+      document.getElementById("inboxCount").textContent = state.wishes.length;
+    }
+
+    function switchView(viewId, btnEl) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    // Vibe Chip Selection
+    document.querySelectorAll(".vibe-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".vibe-chip").forEach(c => c.classList.remove("selected"));
+        chip.classList.add("selected");
+      });
+    });
+
+    function triggerFireworks() {
+      state.fireworks += 1;
+      saveState();
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 70, spread: 75, origin: { y: 0.6 } });
+      }
+    }
+
+    async function sendInstantNotification(wishObj) {
+      const alertText = `🎆 New 2027 Wish on GenBuzz!\nTag: ${wishObj.vibe}\nMessage: "${wishObj.text}"\nHint: ${wishObj.hint}`;
+
+      // 1. Telegram Bot Instant Ping
+      if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+        fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: alertText })
+        }).catch(err => console.log("Telegram ping skipped:", err));
+      }
+
+      // 2. WhatsApp Webhook / CallMeBot Ping
+      if (WHATSAPP_WEBHOOK_URL) {
+        fetch(WHATSAPP_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: alertText })
+        }).catch(err => console.log("WhatsApp ping skipped:", err));
+      }
+    }
+
+    function sendAnonymousWish() {
+      const text = document.getElementById("wishText").value.trim();
+      const mode = document.getElementById("deliveryMode").value;
+      const selectedChip = document.querySelector(".vibe-chip.selected");
+      const vibe = selectedChip ? selectedChip.dataset.vibe : "🎉 2027 Wish";
+
+      if (!text) {
+        alert("Write a short message first!");
+        return;
+      }
+
+      const hints = [
+        "Sent via Instagram Story Link 📱",
+        "Sent via WhatsApp Status 💬",
+        "Late Night Visitor 🌙",
+        "College Friend Circle 🎓"
+      ];
+
+      const newWish = {
+        id: Date.now(),
+        vibe: vibe,
+        text: text,
+        mode: mode,
+        hint: hints[Math.floor(Math.random() * hints.length)],
+        time: mode === "capsule" ? "Unlocks Jan 1, 2027" : "Just now"
+      };
+
+      state.wishes.unshift(newWish);
+      state.fireworks += 1;
+      saveState();
+      sendInstantNotification(newWish);
+
+      document.getElementById("wishText").value = "";
+      document.getElementById("viralHook").style.display = "block";
+      triggerFireworks();
+      renderInbox();
+    }
+
+    function generateMyLink() {
+      const name = document.getElementById("creatorName").value.trim() || "Roushan";
+      const pin = document.getElementById("creatorPin").value.trim() || "2027";
+      const slug = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+      state.creatorName = name;
+      state.pin = pin;
+      saveState();
+
+      document.getElementById("personalUrl").textContent = `https://genbuzz.in/2027/${slug}`;
+      document.getElementById("generatedLinkArea").style.display = "block";
+      triggerFireworks();
+    }
+
+    function copyShareLink() {
+      const url = document.getElementById("personalUrl").textContent;
+      const caption = `2026 is ending! Drop an anonymous wish, confession, or 2027 prediction for me before Jan 1 🎆👇\n${url}`;
+      navigator.clipboard.writeText(caption);
+      alert("Copied link + Instagram Story caption! Paste it on your Story or WhatsApp Status.");
+    }
+
+    function unlockInbox() {
+      const entered = document.getElementById("unlockPinInput").value.trim();
+      if (entered === state.pin || entered === "2027") {
+        document.getElementById("pinGate").style.display = "none";
+        document.getElementById("inboxContent").style.display = "block";
+        renderInbox();
+      } else {
+        alert("Wrong PIN! (Hint: Default demo PIN is 2027)");
+      }
+    }
+
+    function renderInbox() {
+      const list = document.getElementById("wishesList");
+      list.innerHTML = "";
+
+      state.wishes.forEach(w => {
+        const card = document.createElement("div");
+        card.className = "wish-card";
+
+        const bodyHtml = w.mode === "capsule"
+          ? `<div class="locked-msg">🔒 Time Capsule Locked until <strong>Jan 1, 2027 (12:00 AM)</strong><br><span style="font-size:0.75rem; opacity:0.8;">(Preview in demo: "${w.text}")</span></div>`
+          : `<div class="wish-body">"${w.text}"</div>`;
+
+        card.innerHTML = `
+          <div class="wish-header">
+            <span class="wish-tag">${w.vibe}</span>
+            <span class="wish-time">${w.time}</span>
+          </div>
+          ${bodyHtml}
+          <div class="wish-footer">
+            <span>🕵️ ${w.hint}</span>
+            <button class="reply-story-btn" onclick="downloadReplyStory('${w.vibe.replace(/'/g, "")}', '${w.text.replace(/'/g, "\\'")}')">📸 Story Card</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // Generates a 1080x1920 Instagram Story Reply Card
+    function downloadReplyStory(vibe, message) {
+      const canvas = document.getElementById("replyCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.5, "#3b0764");
+      grad.addColorStop(1, "#09090b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Header Banner
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 40px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("GENBUZZ.IN • 2027 SECRET CAPSULE", 540, 220);
+
+      // Card Container
+      ctx.fillStyle = "#181825";
+      ctx.fillRect(90, 480, 900, 620);
+
+      // Vibe Pill
+      ctx.fillStyle = "#f472b6";
+      ctx.font = "bold 38px sans-serif";
+      ctx.fillText(vibe, 540, 580);
+
+      // Message Text Wrap
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "46px sans-serif";
+      const words = `"${message}"`.split(" ");
+      let line = "";
+      let y = 700;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > 780 && i > 0) {
+          ctx.fillText(line, 540, y);
+          line = words[i] + " ";
+          y += 64;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line, 540, y);
+
+      // Footer CTA
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "36px sans-serif";
+      ctx.fillText(`Send ${state.creatorName} a 2027 wish at genbuzz.in`, 540, 1740);
+
+      const link = document.createElement("a");
+      link.download = `genbuzz-2027-reply-${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>

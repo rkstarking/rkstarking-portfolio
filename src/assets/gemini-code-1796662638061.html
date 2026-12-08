@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenBuzz.in/test — Bro-Code & Bestie Compatibility Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #08080e;
+      --card: #12121c;
+      --border: #262638;
+      --cyan: #06b6d4;
+      --purple: #8b5cf6;
+      --pink: #ec4899;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 60px;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.16), transparent 50%);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      color: #050509;
+      font-weight: 800;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeUp 0.25s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #090910;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--cyan); }
+
+    /* Creator Question Builder */
+    .q-setup-card {
+      background: #0a0a12;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .q-setup-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .opt-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .opt-pill {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #13131f;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .opt-pill.picked {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      font-weight: 600;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      color: #050509;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #181826;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Quiz Taking UI */
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #1e1e2e;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      transition: width 0.25s ease;
+    }
+
+    .quiz-q-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .answer-btn {
+      width: 100%;
+      padding: 13px 14px;
+      margin-bottom: 9px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: #0b0b13;
+      color: var(--text);
+      font-size: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .answer-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.08);
+    }
+
+    .answer-btn.correct {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+    }
+
+    .answer-btn.wrong {
+      border-color: var(--pink);
+      background: rgba(236, 72, 153, 0.2);
+      color: #fbcfe8;
+    }
+
+    /* Score Card & Leaderboard */
+    .result-hero {
+      text-align: center;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(6, 182, 212, 0.18), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      margin-bottom: 16px;
+    }
+
+    .score-big {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #22d3ee, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: #0b0b13;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .lb-left { display: flex; align-items: center; gap: 10px; }
+    .lb-rank { font-weight: 800; color: var(--cyan); width: 24px; }
+    .lb-score { font-weight: 800; color: #a78bfa; }
+
+    .link-box {
+      background: #090910;
+      border: 1px dashed var(--cyan);
+      border-radius: 12px;
+      padding: 11px;
+      text-align: center;
+      margin-top: 12px;
+      font-family: monospace;
+      font-size: 0.88rem;
+      color: #67e8f9;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">genbuzz.in/test 🤝</div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('playView', this)">🎮 Take Quiz</button>
+    <button class="tab-btn" onclick="switchTab('createView', this)">🛠️ Make Yours</button>
+    <button class="tab-btn" onclick="switchTab('boardView', this)">🏆 Leaderboard</button>
+  </div>
+
+  <main class="container">
+
+    <!-- VIEW 1: FRIEND TAKES THE COMPATIBILITY QUIZ -->
+    <section id="playView" class="view active">
+      <div id="quizStartBox">
+        <h2>How well do you know <span class="hostName" style="color:#22d3ee;">Roushan</span>?</h2>
+        <p class="sub">Answer 5 rapid-fire questions to unlock your official Bro-Code / Bestie score on the leaderboard.</p>
+        <div class="field">
+          <label for="friendNameInput">Your Name / Insta Handle</label>
+          <input type="text" id="friendNameInput" placeholder="e.g. Aman / @aman_07" />
+        </div>
+        <button class="btn-main" onclick="startQuiz()">🔥 Start 30-Second Test</button>
+      </div>
+
+      <div id="quizActiveBox" style="display:none;">
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--muted); margin-bottom:6px;">
+          <span>Question <span id="qNum">1</span> of 5</span>
+          <span id="liveHits">0/5 Matched</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="quiz-q-text" id="questionText">Question goes here...</div>
+        <div id="optionsContainer"></div>
+      </div>
+
+      <div id="quizResultBox" style="display:none;">
+        <div class="result-hero">
+          <div style="font-size:0.78rem; color:#cbd5e1; text-transform:uppercase; letter-spacing:1.5px;">Compatibility Score</div>
+          <div class="score-big" id="finalPct">80%</div>
+          <div class="rank-badge" id="finalTitle">DAY-1 RIDE OR DIE 🔥</div>
+          <p id="finalRoast" style="font-size:0.84rem; color:#e2e8f0; margin-top:10px; line-height:1.4;"></p>
+        </div>
+
+        <button class="btn-main" onclick="downloadScoreStory()">📥 Download Instagram Story Card</button>
+        <button class="btn-outline" onclick="switchTab('createView', document.querySelectorAll('.tab-btn')[1])">✨ Create YOUR Quiz Link & Share</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CREATOR SETS THEIR OWN ANSWERS -->
+    <section id="createView" class="view">
+      <h2>Create Your Bro-Code Test 🛠️</h2>
+      <p class="sub">Tap your real answers below, generate your link, and drop it in your WhatsApp group or Insta Story.</p>
+
+      <div class="field">
+        <label for="hostInput">Your Name</label>
+        <input type="text" id="hostInput" value="Roushan" placeholder="Enter your name" />
+      </div>
+
+      <div id="creatorQuestionsList"></div>
+
+      <button class="btn-main" onclick="saveCreatorQuiz()">⚡ Generate My Quiz Link</button>
+
+      <div id="shareArea" style="display:none;">
+        <div class="link-box" id="quizShareUrl">https://genbuzz.in/test/roushan</div>
+        <button class="btn-outline" onclick="copyQuizCaption()">📋 Copy Link + Story Caption</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LIVE FRIEND LEADERBOARD -->
+    <section id="boardView" class="view">
+      <h2><span class="hostName">Roushan</span>'s Friend Leaderboard 🏆</h2>
+      <p class="sub">Real friends at the top. Fake friends exposed at the bottom.</p>
+      <div id="leaderboardList"></div>
+      <button class="btn-outline" onclick="switchTab('playView', document.querySelectorAll('.tab-btn')[0])">🎮 Take the Test Yourself</button>
+    </section>
+
+  </main>
+
+  <footer>Built in Public by <strong>@raushanr1k</strong> • genbuzz.in</footer>
+
+  <canvas id="scoreCanvas" width="1080" height="1920" style="display:none;"></canvas>
+
+  <script>
+    const defaultQuestions = [
+      {
+        q: "What is {HOST}'s biggest 2 AM habit?",
+        options: ["Coding a new project 💻", "Scrolling Reels endlessly 📱", "Overthinking life choices 🌌", "Ordering food / making chai ☕"],
+        answer: 0
+      },
+      {
+        q: "How does {HOST} prepare for a tough exam?",
+        options: ["Notes ready 2 weeks early 📚", "One-shot YouTube night before 🔥", "Pure prayer & luck 🙏", "Teaches everyone else first 🧠"],
+        answer: 1
+      },
+      {
+        q: "If {HOST} gets ₹10 Lakh tomorrow, first move?",
+        options: ["Buy latest MacBook / tech setup 🖥️", "Solo trip to mountains 🏔️", "Invest & keep it secret 🤫", "Party with the whole gang 🍕"],
+        answer: 0
+      },
+      {
+        q: "What is {HOST}'s biggest green flag?",
+        options: ["Always picks up at 3 AM 📞", "Brutally honest advice 💯", "Never snitches on bro-code 🤝", "Turns every plan into reality 🚀"],
+        answer: 2
+      },
+      {
+        q: "What will {HOST} definitely achieve in 2027?",
+        options: ["First big tech job / startup 💰", "6-pack gym transformation 💪", "Go viral on Instagram 🎥", "All of the above 😎"],
+        answer: 3
+      }
+    ];
+
+    let appData = {
+      host: "Roushan",
+      questions: JSON.parse(JSON.stringify(defaultQuestions)),
+      leaderboard: [
+        { name: "Raunak", pct: 100, badge: "DAY-1 RIDE OR DIE 🔥" },
+        { name: "Sneha", pct: 80, badge: "CERTIFIED BESTIE ✨" },
+        { name: "Vikash", pct: 40, badge: "SUSPICIOUS FRIEND 👀" }
+      ]
+    };
+
+    const saved = localStorage.getItem("genbuzz_test_demo");
+    if (saved) appData = JSON.parse(saved);
+
+    let currentFriend = "";
+    let qIndex = 0;
+    let scoreHits = 0;
+    let lastResult = {};
+
+    function saveData() {
+      localStorage.setItem("genbuzz_test_demo", JSON.stringify(appData));
+      refreshLabels();
+    }
+
+    function refreshLabels() {
+      document.querySelectorAll(".hostName").forEach(el => el.textContent = appData.host);
+      renderLeaderboard();
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (btn) btn.classList.add("active");
+      if (id === "createView") renderCreatorSetup();
+      if (id === "boardView") renderLeaderboard();
+    }
+
+    // Render Creator Answer Picker
+    function renderCreatorSetup() {
+      const wrap = document.getElementById("creatorQuestionsList");
+      wrap.innerHTML = "";
+      const hostVal = document.getElementById("hostInput").value.trim() || appData.host;
+
+      appData.questions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-setup-card";
+        const title = item.q.replace("{HOST}", hostVal);
+
+        let pillsHtml = item.options.map((opt, oIdx) => `
+          <button type="button" class="opt-pill ${item.answer === oIdx ? 'picked' : ''}"
+            onclick="selectCreatorAnswer(${idx}, ${oIdx})">${opt}</button>
+        `).join("");
+
+        card.innerHTML = `<div class="q-setup-title">${idx + 1}. ${title}</div><div class="opt-pills">${pillsHtml}</div>`;
+        wrap.appendChild(card);
+      });
+    }
+
+    function selectCreatorAnswer(qIdx, optIdx) {
+      appData.questions[qIdx].answer = optIdx;
+      renderCreatorSetup();
+    }
+
+    function saveCreatorQuiz() {
+      const name = document.getElementById("hostInput").value.trim() || "Roushan";
+      appData.host = name;
+      saveData();
+      const slug = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+      document.getElementById("quizShareUrl").textContent = `https://genbuzz.in/test/${slug}`;
+      document.getElementById("shareArea").style.display = "block";
+      if (typeof confetti === "function") confetti({ particleCount: 60, spread: 70 });
+    }
+
+    function copyQuizCaption() {
+      const url = document.getElementById("quizShareUrl").textContent;
+      const msg = `Think you actually know me? Take my 30-second Bro-Code / Bestie Test and see where you rank on my leaderboard 🏆👇\n${url}`;
+      navigator.clipboard.writeText(msg);
+      alert("Copied! Paste it on your Instagram Story or WhatsApp Group.");
+    }
+
+    // Friend Takes Quiz
+    function startQuiz() {
+      const fname = document.getElementById("friendNameInput").value.trim();
+      if (!fname) {
+        alert("Enter your name first so you appear on the leaderboard!");
+        return;
+      }
+      currentFriend = fname;
+      qIndex = 0;
+      scoreHits = 0;
+
+      document.getElementById("quizStartBox").style.display = "none";
+      document.getElementById("quizResultBox").style.display = "none";
+      document.getElementById("quizActiveBox").style.display = "block";
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const item = appData.questions[qIndex];
+      document.getElementById("qNum").textContent = qIndex + 1;
+      document.getElementById("liveHits").textContent = `${scoreHits}/5 Matched`;
+      document.getElementById("progressBar").style.width = `${((qIndex + 1) / 5) * 100}%`;
+      document.getElementById("questionText").textContent = item.q.replace("{HOST}", appData.host);
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "answer-btn";
+        btn.textContent = opt;
+        btn.onclick = () => handleAnswer(btn, idx === item.answer);
+        container.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(btnEl, isCorrect) {
+      const allBtns = document.querySelectorAll(".answer-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      if (isCorrect) {
+        btnEl.classList.add("correct");
+        scoreHits++;
+      } else {
+        btnEl.classList.add("wrong");
+        allBtns[appData.questions[qIndex].answer].classList.add("correct");
+      }
+
+      setTimeout(() => {
+        qIndex++;
+        if (qIndex < 5) {
+          loadQuestion();
+        } else {
+          finishQuiz();
+        }
+      }, 650);
+    }
+
+    function finishQuiz() {
+      const pct = Math.round((scoreHits / 5) * 100);
+      let badge = "CERTIFIED SNAKE 🐍";
+      let roast = `Bro do you even know ${appData.host}?! Time to hang out before you get kicked out of the group.`;
+
+      if (pct === 100) {
+        badge = "DAY-1 RIDE OR DIE 🔥";
+        roast = `100% telepathy! You know ${appData.host} better than their own search history.`;
+      } else if (pct >= 80) {
+        badge = "REAL BESTIE ✨";
+        roast = `Solid ${pct}%! You actually pay attention instead of just sending memes.`;
+      } else if (pct >= 60) {
+        badge = "PART-TIME FRIEND 🤝";
+        roast = `Not bad, not great. You know the basics, but missed the real lore.`;
+      }
+
+      lastResult = { friend: currentFriend, host: appData.host, pct, badge, roast };
+
+      appData.leaderboard.push({ name: currentFriend, pct, badge });
+      appData.leaderboard.sort((a, b) => b.pct - a.pct);
+      saveData();
+
+      document.getElementById("finalPct").textContent = `${pct}%`;
+      document.getElementById("finalTitle").textContent = badge;
+      document.getElementById("finalRoast").textContent = roast;
+
+      document.getElementById("quizActiveBox").style.display = "none";
+      document.getElementById("quizResultBox").style.display = "block";
+
+      if (pct >= 60 && typeof confetti === "function") {
+        confetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } });
+      }
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById("leaderboardList");
+      list.innerHTML = "";
+      appData.leaderboard.forEach((entry, i) => {
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+        const row = document.createElement("div");
+        row.className = "lb-row";
+        row.innerHTML = `
+          <div class="lb-left">
+            <span class="lb-rank">${medal}</span>
+            <div>
+              <div style="font-weight:700;">${entry.name}</div>
+              <div style="font-size:0.72rem; color:var(--muted);">${entry.badge}</div>
+            </div>
+          </div>
+          <div class="lb-score">${entry.pct}%</div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // Export 1080x1920 Instagram Story Card
+    function downloadScoreStory() {
+      const canvas = document.getElementById("scoreCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, "#082f49");
+      grad.addColorStop(0.5, "#2e1065");
+      grad.addColorStop(1, "#09090b");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      ctx.fillStyle = "#22d3ee";
+      ctx.font = "bold 38px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("GENBUZZ.IN/TEST • BRO-CODE CHECK", 540, 210);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 52px sans-serif";
+      ctx.fillText(`${lastResult.friend} × ${lastResult.host}`, 540, 440);
+
+      ctx.fillStyle = "#f472b6";
+      ctx.font = "bold 210px sans-serif";
+      ctx.fillText(`${lastResult.pct}%`, 540, 700);
+
+      ctx.fillStyle = "#fde047";
+      ctx.font = "bold 44px sans-serif";
+      ctx.fillText(lastResult.badge, 540, 810);
+
+      // Roast box
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+      ctx.fillRect(90, 920, 900, 340);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "42px sans-serif";
+      const words = lastResult.roast.split(" ");
+      let line = "";
+      let y = 1020;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + " ";
+        if (ctx.measureText(test).width > 800 && i > 0) {
+          ctx.fillText(line, 540, y);
+          line = words[i] + " ";
+          y += 60;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line, 540, y);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "36px sans-serif";
+      ctx.fillText(`Test your friendship at genbuzz.in/test`, 540, 1750);
+
+      const link = document.createElement("a");
+      link.download = `genbuzz-brocode-${lastResult.friend}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    refreshLabels();
+  </script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GenBuzz.in/love — A Special Surprise For You ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-1: #fff0f5;
+      --bg-2: #ffe4e9;
+      --card: rgba(255, 255, 255, 0.88);
+      --rose: #e11d48;
+      --rose-light: #fb7185;
+      --pink-soft: #fecdd3;
+      --text: #3b0d1e;
+      --muted: #884a5e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 50%, #ffd6e0 100%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 60px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating Hearts Background */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.3rem;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    header, .nav-tabs, .container, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--rose);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-soft);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--rose), var(--rose-light));
+      color: white;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(225, 29, 72, 0.14);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.35s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--rose);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .field { margin-bottom: 13px; }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--pink-soft);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--rose); }
+    textarea { resize: none; height: 100px; }
+
+    .btn-rose {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, var(--rose), var(--rose-light));
+      color: white;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-rose:active { transform: scale(0.98); }
+
+    /* Bouquet Header */
+    .bouquet-banner {
+      text-align: center;
+      font-size: 2.3rem;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+      animation: gentlePulse 2.5s infinite ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Dedicated Song Player Card */
+    .song-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border: 1px solid var(--pink-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .song-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .vinyl {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fda4af 22%, #9f1239 25%, #1f1218 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+    }
+
+    .vinyl.spinning {
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .play-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--rose);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Wax-Sealed Love Letter Envelope */
+    .envelope-box {
+      background: #fffafa;
+      border: 1.5px dashed #fb7185;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .wax-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fb7185, #be123c);
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: 0 6px 16px rgba(190, 18, 60, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .letter-paper {
+      display: none;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #4c0519;
+      background: #fff5f7;
+      padding: 16px;
+      border-radius: 14px;
+      border-left: 4px solid var(--rose);
+    }
+
+    /* Interactive Proposal Yes / Runaway No Buttons */
+    .proposal-box {
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    .proposal-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 14px;
+    }
+
+    .choice-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 56px;
+      position: relative;
+    }
+
+    .btn-yes {
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e11d48, #f43f5e);
+      color: white;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn-yes:hover { transform: scale(1.08); }
+
+    .btn-no {
+      padding: 11px 22px;
+      border: 1px solid var(--pink-soft);
+      border-radius: 999px;
+      background: white;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    /* Accepted Celebration State */
+    .accepted-card {
+      display: none;
+      text-align: center;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+      margin-top: 14px;
+    }
+
+    .link-box {
+      background: #fff5f7;
+      border: 1px dashed var(--rose);
+      border-radius: 12px;
+      padding: 11px;
+      text-align: center;
+      margin-top: 12px;
+      font-family: monospace;
+      font-size: 0.86rem;
+      color: var(--rose);
+      word-break: break-all;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Hearts & Petals -->
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <header>
+    <div class="logo">genbuzz.in/love 💌</div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchView('herView', this)">🌹 Her Surprise Page</button>
+    <button class="tab-btn" onclick="switchView('createView', this)">✨ Create Proposal Link</button>
+  </div>
+
+  <main class="container">
+
+    <!-- VIEW 1: WHAT SHE SEES WHEN SHE OPENS YOUR LINK -->
+    <section id="herView" class="view active">
+      <div class="bouquet-banner">💐🌹🌸🌷🌺</div>
+      <h2>For <span id="displayHerName">Ananya</span> ❤️</h2>
+      <p class="sub">Fresh virtual flowers, a song that reminds me of you, and a letter from <strong id="displayHisName">Roushan</strong>.</p>
+
+      <!-- Dedicated Romantic Song Player (Synthesized Soft Piano Melody — Works Offline!) -->
+      <div class="song-card">
+        <div class="song-info">
+          <div class="vinyl" id="vinylDisc">🎵</div>
+          <div>
+            <div style="font-size:0.84rem; font-weight:700;" id="displaySongTitle">Until I Found You (Piano)</div>
+            <div style="font-size:0.74rem; color:var(--muted);">Dedicated to you • Tap play</div>
+          </div>
+        </div>
+        <button class="play-btn" id="musicToggleBtn" onclick="toggleRomanticMelody()">▶ Play</button>
+      </div>
+
+      <!-- Wax-Sealed Love Letter -->
+      <div class="envelope-box" id="envelopeBox" onclick="openLetter()">
+        <div id="sealedPrompt">
+          <div class="wax-seal">❤️</div>
+          <div style="font-weight:700; font-size:0.92rem; color:var(--rose);">Tap the Wax Seal to Open Your Letter</div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:3px;">Written just for you...</div>
+        </div>
+
+        <div class="letter-paper" id="letterPaper">
+          <p id="displayLetterText">
+            Hey Ananya,<br><br>
+            Out of all the people I met, you somehow became my favorite notification and my favorite part of every day. Every time this song plays, I end up thinking about your smile.<br><br>
+            I didn't want to just send a normal text—so I built this little corner of the internet just for you. ❤️
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Proposal Question -->
+      <div class="proposal-box" id="proposalSection">
+        <div class="proposal-q" id="displayQuestion">Will you go on a date with me / be mine? 💍</div>
+        <div class="choice-row" id="choiceRow">
+          <button class="btn-yes" id="yesBtn" onclick="sheSaidYes()">Yes, Forever ❤️</button>
+          <button class="btn-no" id="noBtn" onmouseover="dodgeNoButton()" onclick="dodgeNoButton()">No 🙈</button>
+        </div>
+      </div>
+
+      <!-- Celebration Card When She Taps Yes -->
+      <div class="accepted-card" id="acceptedCard">
+        <div style="font-size:2.2rem; margin-bottom:6px;">🥂💖💐</div>
+        <h3 style="font-family:'Playfair Display', serif; color:var(--rose); font-size:1.3rem;">She Said YES!! 🎉</h3>
+        <p style="font-size:0.84rem; color:var(--text); margin-top:6px; line-height:1.4;">
+          Screenshot this & send it to <strong id="confirmHisName">Roushan</strong> right now! (Instant alert triggered 💌)
+        </p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CUSTOMIZE & GENERATE YOUR PROPOSAL LINK -->
+    <section id="createView" class="view">
+      <h2>Create Your Proposal Link 🌹</h2>
+      <p class="sub">Personalize her name, your love letter, and a dedicated song—then send her the secret link.</p>
+
+      <div class="field">
+        <label>Your Name</label>
+        <input type="text" id="hisNameInput" value="Roushan" />
+      </div>
+
+      <div class="field">
+        <label>Her Name</label>
+        <input type="text" id="herNameInput" value="Ananya" />
+      </div>
+
+      <div class="field">
+        <label>Dedicated Song Title</label>
+        <select id="songSelect">
+          <option value="Until I Found You (Soft Piano)">🎶 Until I Found You (Soft Piano)</option>
+          <option value="Kesariya — Romantic Melody">🎶 Kesariya — Romantic Melody</option>
+          <option value="Perfect — Acoustic Love">🎶 Perfect — Acoustic Love</option>
+          <option value="Tum Se Hi — Rainy Evening">🎶 Tum Se Hi — Rainy Evening</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Your Love Letter</label>
+        <textarea id="letterInput">Hey Ananya, out of all the people I met, you somehow became my favorite notification and my favorite part of every day. Every time this song plays, I end up thinking about your smile. I built this little corner of the internet just for you. ❤️</textarea>
+      </div>
+
+      <div class="field">
+        <label>Your Proposal Question</label>
+        <input type="text" id="questionInput" value="Will you go on a date with me / be mine? 💍" />
+      </div>
+
+      <button class="btn-rose" onclick="buildProposalPage()">💖 Generate Her Surprise Link</button>
+
+      <div id="linkResultArea" style="display:none;">
+        <div class="link-box" id="proposalUrl">https://genbuzz.in/love/roushan-for-ananya</div>
+        <button class="btn-rose" style="margin-top:10px; background:#be123c;" onclick="copyProposalLink()">📋 Copy Secret Link for WhatsApp / Insta</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Made with ❤️ on <strong>genbuzz.in/love</strong> • Built by @raushanr1k</footer>
+
+  <script>
+    // Optional Telegram/WhatsApp Ping when she taps "Yes"
+    const TELEGRAM_BOT_TOKEN = "";
+    const TELEGRAM_CHAT_ID = "";
+
+    // Generate Floating Hearts & Rose Petals
+    const icons = ["❤️", "🌸", "🌹", "💖", "🌷", "✨"];
+    const bg = document.getElementById("floatingBg");
+    for (let i = 0; i < 18; i++) {
+      const span = document.createElement("span");
+      span.className = "float-item";
+      span.textContent = icons[i % icons.length];
+      span.style.left = `${Math.random() * 100}%`;
+      span.style.animationDuration = `${7 + Math.random() * 8}s`;
+      span.style.animationDelay = `${Math.random() * 5}s`;
+      bg.appendChild(span);
+    }
+
+    function switchView(id, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function openLetter() {
+      document.getElementById("sealedPrompt").style.display = "none";
+      document.getElementById("letterPaper").style.display = "block";
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 45, spread: 60, colors: ["#e11d48", "#fb7185", "#fda4af"] });
+      }
+    }
+
+    // Playful Runaway "No" Button + Growing "Yes" Button
+    let yesScale = 1;
+    const noTexts = ["Are you sure? 🥺", "Think again! 🌹", "Wrong button 🙈", "Try the pink one ❤️", "Nice try 😉"];
+    let noCount = 0;
+
+    function dodgeNoButton() {
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+
+      const x = (Math.random() - 0.5) * 160;
+      const y = (Math.random() - 0.5) * 70;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      noBtn.textContent = noTexts[noCount % noTexts.length];
+      noCount++;
+
+      yesScale = Math.min(yesScale + 0.12, 1.55);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+
+    function sheSaidYes() {
+      document.getElementById("proposalSection").style.display = "none";
+      document.getElementById("acceptedCard").style.display = "block";
+      openLetter();
+
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 130, spread: 95, origin: { y: 0.6 }, colors: ["#e11d48", "#f43f5e", "#fda4af", "#fbbf24"] });
+      }
+
+      // Send instant notification if Telegram token is configured
+      const her = document.getElementById("displayHerName").textContent;
+      const his = document.getElementById("displayHisName").textContent;
+      if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+        fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: `💍❤️ ALERT: ${her} just clicked YES on ${his}'s GenBuzz Proposal Page!`
+          })
+        });
+      }
+    }
+
+    function buildProposalPage() {
+      const his = document.getElementById("hisNameInput").value.trim() || "Roushan";
+      const her = document.getElementById("herNameInput").value.trim() || "Ananya";
+      const song = document.getElementById("songSelect").value;
+      const letter = document.getElementById("letterInput").value.trim();
+      const question = document.getElementById("questionInput").value.trim();
+
+      document.getElementById("displayHisName").textContent = his;
+      document.getElementById("confirmHisName").textContent = his;
+      document.getElementById("displayHerName").textContent = her;
+      document.getElementById("displaySongTitle").textContent = song;
+      document.getElementById("displayLetterText").innerHTML = letter.replace(/\n/g, "<br>");
+      document.getElementById("displayQuestion").textContent = question;
+
+      const slug = `${his.toLowerCase().replace(/[^a-z0-9]/g, "")}-for-${her.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+      document.getElementById("proposalUrl").textContent = `https://genbuzz.in/love/${slug}`;
+      document.getElementById("linkResultArea").style.display = "block";
+    }
+
+    function copyProposalLink() {
+      const url = document.getElementById("proposalUrl").textContent;
+      const msg = `I made a small surprise page just for you 🌹💌 Open it when you have 30 seconds:\n${url}`;
+      navigator.clipboard.writeText(msg);
+      alert("Copied! Send this secret link to her on WhatsApp or Instagram DM.");
+    }
+
+    // Built-in Web Audio Soft Romantic Piano Chords (Zero external MP3 dependency)
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    function toggleRomanticMelody() {
+      const btn = document.getElementById("musicToggleBtn");
+      const disc = document.getElementById("vinylDisc");
+
+      if (isPlaying) {
+        isPlaying = false;
+        clearInterval(melodyTimer);
+        btn.textContent = "▶ Play";
+        disc.classList.remove("spinning");
+        return;
+      }
+
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      isPlaying = true;
+      btn.textContent = "⏸ Pause";
+      disc.classList.add("spinning");
+
+      // Romantic Fmaj7 -> Am7 -> Dm7 -> Bbmaj7 arpeggio notes (Hz)
+      const notes = [349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 392.00];
+      let step = 0;
+
+      const playNote = () => {
+        if (!isPlaying) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = notes[step % notes.length];
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.15);
+        step++;
+      };
+
+      playNote();
+      melodyTimer = setInterval(playNote, 650);
+    }
+  </script>
+</body>
+</html>
